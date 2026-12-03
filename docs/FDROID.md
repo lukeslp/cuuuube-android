@@ -2,9 +2,9 @@
 
 The build, signature and device results below were recorded November 6, 2026,
 for version 1.0.6 (6), tagged `v1.0.6`. The current tree is version 1.0.7 (7),
-and its candidate recipe pins source release commit
-`61b0814e009e996a93b216091a5b9290524850bd`. Later 1.0.7 fixes are present in
-the current tree; the pinned recipe builds that source release commit.
+and its candidate recipe pins commit
+`f1a258dc6c3dc8bbd2fbb637b7b7920071e0603d`, including the 1.0.7 fixes for
+Back navigation, screen reader support and layout.
 The recorded 1.0.6 results do not verify either the pinned or current 1.0.7 source.
 
 ## Distribution and official-catalog status

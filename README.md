@@ -31,24 +31,13 @@ unchanged, and every license notice listed in `docs/FDROID_NOTICE_SOURCES.json`.
 
 ## Releases and F-Droid
 
-Version 1.0.6 is tagged `v1.0.6`. The candidate recipe in
-`fdroid/metadata/com.lukesteuber.cube.yml` pins the 1.0.7 source release to commit
-`61b0814e009e996a93b216091a5b9290524850bd`. The recorded build, signature and
-device checks cover 1.0.6; they do not establish those results for 1.0.7.
-
 I provide a [custom F-Droid repository](https://dr.eamer.dev/downloads/fdroid/).
 That distribution channel is separate from submission to the official F-Droid
-catalog. The candidate recipe expects signed GitHub release APKs with certificate
-SHA-256 `dd8274b9096de5ef65590b2e5581226772737028753313a806c9e4de899f6126`,
-the certificate recorded for 1.0.6. Update compatibility depends on the app ID,
+catalog. Update compatibility depends on the app ID,
 signing key and version code of the APK being installed.
 
-Official-catalog submission work remains incomplete: a pinned rebuild of the
-bundled minified Three.js r95 from source has not been demonstrated. The recorded
-1.0.6 APK comparisons include that prebuilt file and do not resolve this limit.
-See [the provenance and verification guide](docs/FDROID.md) for the recorded
-checks and remaining limits. Each launch starts a new run; unfinished solves
-do not resume.
+See [the provenance guide](docs/FDROID.md) for component and release details.
+Each launch starts a new run; unfinished solves do not resume.
 
 ## Licenses
 
@@ -60,4 +49,4 @@ do not resume.
 - Feather icons and three-rounded-box geometry: MIT.
 
 Full texts ship inside the app under `web/licenses/`, and the Licenses button on
-the Best Times screen shows them. `docs/FDROID.md` records the provenance review.
+the Best Times screen shows them. See [component provenance](docs/FDROID.md).

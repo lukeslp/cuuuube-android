@@ -23,7 +23,7 @@ Builds:
 
   - versionName: 1.0.7
     versionCode: 7
-    commit: 61b0814e009e996a93b216091a5b9290524850bd
+    commit: f1a258dc6c3dc8bbd2fbb637b7b7920071e0603d
     subdir: android/app
     gradle:
       - yes
