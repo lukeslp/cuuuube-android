@@ -29,6 +29,17 @@ in the environment. Signing values are never kept in this repository.
 SDK levels, no permissions, no native code, every file in `web/` shipped
 unchanged, and every license notice listed in `docs/FDROID_NOTICE_SOURCES.json`.
 
+## Tests
+
+`node tests/test-solvable.cjs` runs the game's own cube, scramble and solved-check code in Node
+with the bundled three.min.js, with nothing to install. It deals seeded scrambles at every size and
+difficulty and checks them against a separate sticker model: every move is a legal turn that does
+what its name says, no scramble leaves the cube solved, and the solved check accepts the cube in
+any orientation and rejects any single turn. `--seeds N` sets scrambles per size and difficulty
+(10 by default, about four seconds). The file lives outside `web/`, so it is not packaged into the
+app. It fails today on four 2×2 scrambles that come out already solved; the output names their
+seeds.
+
 ## Releases and F-Droid
 
 I provide a [custom F-Droid repository](https://dr.eamer.dev/downloads/fdroid/).
