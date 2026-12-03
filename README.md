@@ -1,10 +1,9 @@
 # CUUUUBE for Android
 
-[![Web](https://img.shields.io/badge/web-play_in_the_browser-4ad7d1?style=flat-square)](https://dr.eamer.dev/games/cube/)
-[![App Store](https://img.shields.io/badge/App_Store-iPhone_and_iPad-blue?style=flat-square)](https://apps.apple.com/us/app/cuuuube/id6780109662)
-[![Android download](https://img.shields.io/badge/Android-direct_download-34A853?style=flat-square)](https://dr.eamer.dev/downloads/apps/cuuuube/)
-[![F-Droid repository](https://img.shields.io/badge/F--Droid-LocalType_releases_repo-1976D2?style=flat-square)](https://dr.eamer.dev/downloads/fdroid/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE.txt)
+[Web game](https://dr.eamer.dev/games/cube/) ·
+[iPhone and iPad](https://apps.apple.com/us/app/cuuuube/id6780109662) ·
+[Android download](https://dr.eamer.dev/downloads/apps/cuuuube/) ·
+[Custom F-Droid repository](https://dr.eamer.dev/downloads/fdroid/)
 
 A 3D cube puzzle, from 2×2 to 5×5, with a solve timer and a top-10 scoreboard
 for each size. The game is plain HTML, CSS and JavaScript in `web/`, running in
@@ -32,11 +31,13 @@ unchanged, and every license notice listed in `docs/FDROID_NOTICE_SOURCES.json`.
 
 ## Releases and F-Droid
 
-Releases are tagged `v<version>`. Each GitHub release carries the APK signed
-with the same key as every other CUUUUBE download (certificate SHA-256
-`dd8274b9096de5ef65590b2e5581226772737028753313a806c9e4de899f6126`). F-Droid
-rebuilds the APK from the tag, checks it matches the signed release, and ships
-that signed file, so copies from any of these sources update each other.
+I provide a [custom F-Droid repository](https://dr.eamer.dev/downloads/fdroid/).
+That distribution channel is separate from submission to the official F-Droid
+catalog. Update compatibility depends on the app ID,
+signing key and version code of the APK being installed.
+
+See [the provenance guide](docs/FDROID.md) for component and release details.
+Each launch starts a new run; unfinished solves do not resume.
 
 ## Licenses
 
@@ -48,4 +49,4 @@ that signed file, so copies from any of these sources update each other.
 - Feather icons and three-rounded-box geometry: MIT.
 
 Full texts ship inside the app under `web/licenses/`, and the Licenses button on
-the Best Times screen shows them. `docs/FDROID.md` records the provenance review.
+the Best Times screen shows them. See [component provenance](docs/FDROID.md).

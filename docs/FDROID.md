@@ -1,6 +1,25 @@
 # CUUUUBE on F-Droid: provenance and build verification
 
-Last checked November 6, 2026, for version 1.0.6 (6).
+The build, signature and device results below were recorded November 6, 2026,
+for version 1.0.6 (6), tagged `v1.0.6`. The current tree is version 1.0.7 (7),
+and its candidate recipe pins commit
+`f1a258dc6c3dc8bbd2fbb637b7b7920071e0603d`, including the 1.0.7 fixes for
+Back navigation, screen reader support and layout.
+The recorded 1.0.6 results do not verify either the pinned or current 1.0.7 source.
+
+## Distribution and official-catalog status
+
+I provide a [custom F-Droid repository](https://dr.eamer.dev/downloads/fdroid/)
+alongside the direct Android download. A custom repository is separate from
+the official F-Droid catalog. The recipe in this repository is a candidate for
+official-catalog submission, not evidence of catalog acceptance or publication.
+Its `Binaries` field expects APKs at versioned GitHub release URLs, and
+`AllowedAPKSigningKeys` pins the certificate recorded below for 1.0.6.
+
+Before official-catalog submission, the recipe needs a pinned source rebuild
+for Three.js r95 and verification of the intended release's build and signature.
+The recorded comparisons below used the official prebuilt minified Three.js file;
+matching APK bytes does not establish a source rebuild of that component.
 
 ## What ships
 
@@ -8,7 +27,9 @@ The APK is a small Kotlin shell (`android/app/src/main`) around the game in
 `web/`, which Gradle packages unchanged as assets. The shell enables JavaScript
 and DOM storage; blocks network loads, `content://` access, cross-file script
 access and pop-up windows; and opens user-activated web links in the browser. The manifest requests no permissions and requires a touchscreen.
-`fdroid/verify-apk.py` checks all of this against a built APK.
+`fdroid/verify-apk.py` checks package metadata, SDK levels, permissions, bundled
+assets, license hashes, prohibited SDK classes and signing blocks against a built
+APK. WebView behavior also depends on the shell's code and runtime checks.
 
 The release runtime classpath is `org.jetbrains.kotlin:kotlin-stdlib:2.2.21`
 and `org.jetbrains:annotations:13.0`. Both match the official Maven Central
@@ -57,12 +78,27 @@ For 1.0.6 (6) the unsigned release APK has SHA-256
   scan, non-free class scan and extra-signing-block scan reporting nothing;
 - the Linux CI job (Ubuntu 24.04, Temurin 21).
 
-The release APK is that unsigned file signed with v2 and v3 schemes and the
-ZIP alignment preserved (`fdroid/sign-upstream.sh`). Its signer certificate
+The recorded 1.0.6 release APK was that unsigned file signed with v2 and v3
+schemes and the ZIP alignment preserved. The signing helper used for that release
+is not included in this repository. Its signer certificate
 SHA-256 is `dd8274b9096de5ef65590b2e5581226772737028753313a806c9e4de899f6126`,
 the same key as every earlier CUUUUBE download, so installs update in place.
-fdroidserver's `verify_apks` confirms the signed APK is the unsigned F-Droid
-build plus that signature.
+The recorded fdroidserver `verify_apks` result confirmed that the signed 1.0.6
+APK was the unsigned candidate build plus that signature.
+
+To build and check the current source, use JDK 21 and Android SDK platform 36
+with build-tools 36.0.0 installed. From the repository root, the existing CI runs:
+
+```sh
+./android/gradlew -p android --no-daemon --console=plain :app:testReleaseUnitTest :app:assembleRelease
+python3 fdroid/verify-apk.py android/app/build/outputs/apk/release/app-release-unsigned.apk --build-tools "$ANDROID_HOME/build-tools/36.0.0"
+```
+
+The unsigned APK path assumes no `CUBE_RELEASE_*` signing values are set. For a
+signed APK, the verifier accepts `--signed-cert` with the expected certificate
+SHA-256. That check verifies the signer and packaged assets; it does not compare
+the signed APK to an independent rebuild. Those comparisons and device checks
+still need to be repeated for 1.0.7.
 
 ## Device checks
 
