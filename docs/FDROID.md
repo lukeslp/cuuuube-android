@@ -1,11 +1,14 @@
 # CUUUUBE on F-Droid: provenance and build verification
 
 The build, signature and device results below were recorded November 6, 2026,
-for version 1.0.6 (6), tagged `v1.0.6`. The current tree is version 1.0.7 (7),
-and its candidate recipe pins commit
-`f1a258dc6c3dc8bbd2fbb637b7b7920071e0603d`, including the 1.0.7 fixes for
-Back navigation, screen reader support and layout.
-The recorded 1.0.6 results do not verify either the pinned or current 1.0.7 source.
+for version 1.0.6 (6), tagged `v1.0.6`. The candidate recipe for 1.0.7 (7)
+pins commit `f1a258dc6c3dc8bbd2fbb637b7b7920071e0603d`, including the 1.0.7
+fixes for Back navigation, screen reader support and layout.
+The current tree is version 1.0.8 (8), which fixes the scramble on 4×4 and 5×5
+(outer layers turned a half turn or not at all, so no corner was ever twisted).
+Its recipe entry still says `EXPORT_COMMIT`; the commit is filled in once the
+release commit is on `main`.
+The recorded 1.0.6 results do not verify the 1.0.7 or 1.0.8 source.
 
 ## Distribution and official-catalog status
 
@@ -98,7 +101,7 @@ The unsigned APK path assumes no `CUBE_RELEASE_*` signing values are set. For a
 signed APK, the verifier accepts `--signed-cert` with the expected certificate
 SHA-256. That check verifies the signer and packaged assets; it does not compare
 the signed APK to an independent rebuild. Those comparisons and device checks
-still need to be repeated for 1.0.7.
+still need to be repeated for 1.0.7 and 1.0.8.
 
 ## Device checks
 
