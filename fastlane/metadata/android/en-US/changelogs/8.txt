@@ -1,0 +1,1 @@
+I fixed scrambles on the 4×4 and 5×5 cubes. They used to leave every corner untwisted, and now they mix the whole cube.

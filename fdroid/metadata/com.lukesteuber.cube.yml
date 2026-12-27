@@ -28,11 +28,18 @@ Builds:
     gradle:
       - yes
 
+  - versionName: 1.0.8
+    versionCode: 8
+    commit: EXPORT_COMMIT
+    subdir: android/app
+    gradle:
+      - yes
+
 AllowedAPKSigningKeys: dd8274b9096de5ef65590b2e5581226772737028753313a806c9e4de899f6126
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9.]+$
 UpdateCheckData: 
   android/version.properties|VERSION_CODE=(\d+)|android/version.properties|VERSION_NAME=(.+)
-CurrentVersion: 1.0.7
-CurrentVersionCode: 7
+CurrentVersion: 1.0.8
+CurrentVersionCode: 8
